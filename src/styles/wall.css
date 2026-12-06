@@ -1,0 +1,20 @@
+/* 双窗拼墙换手台的页面级样式（组件内部样式为 scoped） */
+.calc-divider {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--line);
+  padding-top: 22px;
+  margin: 6px 0 20px;
+}
+.calc-divider h2 { font-size: clamp(20px, 2vw, 26px); margin: 0; }
+.calc-divider p { margin: 0; font-size: 13.5px; }
+
+/* 让 SVG 内文字在高对比主题下保持可读 */
+.wall-svg text { user-select: none; }
+
+/* 自动化/演示时弱化的动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .wall-stage, .beat-card, .window-quad { transition: none !important; }
+}

@@ -7,6 +7,7 @@ import FieldInput from '../components/FieldInput.vue'
 import ResultPanel from '../components/ResultPanel.vue'
 import ScenarioPicker from '../components/ScenarioPicker.vue'
 import SectionHead from '../components/SectionHead.vue'
+import WallHandoffPanel from '../components/wall/WallHandoffPanel.vue'
 
 const app = useWorkspace()
 const scenarioIndex = ref(0)
@@ -30,7 +31,12 @@ function submit() {
 
 <template>
   <main>
-    <SectionHead :title="meta.modules[2]" hint="选择方案与输入记录，生成可以复核的结果。" />
+    <SectionHead :title="meta.modules[2]" hint="双窗拼墙试校：按左右机各自实测四角分画，裁定书名从左窗交右窗的换手节拍；下方保留单机位四角演算。" />
+    <WallHandoffPanel />
+    <div class="calc-divider">
+      <h2>四角演算 · 单机位复核</h2>
+      <p>选择方案与输入记录，生成可以复核的结果。</p>
+    </div>
     <div class="work-grid">
       <form class="panel" novalidate @submit.prevent="submit">
         <h2>演算方案</h2><ScenarioPicker :active="scenarioIndex" @choose="choose" />
